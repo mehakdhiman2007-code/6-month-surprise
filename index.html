@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 6 Months ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    color:white;
+    overflow-x:hidden;
+    overflow-y:auto;
+}
+
+.page{
+    display:none;
+    width:100%;
+    min-height:100vh;
+    padding:20px;
+    text-align:center;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.active{
+    display:flex;
+}
+
+h1{
+    margin-bottom:20px;
+    font-size:3rem;
+    text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+p{
+    max-width:800px;
+    line-height:1.7;
+    font-size:1.1rem;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    max-width:1000px;
+}
+
+.memory{
+    background:rgba(255,255,255,0.20);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.3);
+    padding:12px;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.memory:hover{
+    transform:translateY(-8px);
+}
+
+.memory img{
+    width:100%;
+    height:180px;
+    object-fit:contain;
+    background:rgba(255,255,255,0.15);
+    border-radius:15px;
+    padding:5px;
+}
+
+.memory img:hover{
+    transform:scale(1.05);
+}
+.memory h3{
+    margin-top:8px;
+    font-size:1rem;
+}
+
+.heart{
+    position:fixed;
+    top:-50px;
+    z-index:9999;
+    pointer-events:none;
+    animation:fall 7s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.big-heart{
+    font-size:90px;
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>❤️ Hey Love ❤️</h1>
+    <button onclick="startMusic(); nextPage(2);">
+        SURPRISE!
+    </button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Will You Be Mine Forever? ❤️</h1>
+
+    <div>
+        <button onclick="nextPage(3)">Yes</button>
+        <button onclick="nextPage(3)">Of Course</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>💕 Happy 6 Months 💕</h1>
+
+    <p>
+        Thank you for making these six months
+        the most beautiful chapter of my life.
+        Every smile, every call and every memory
+        with you means the world to me. ❤️
+    </p>
+
+    <button onclick="nextPage(4)">Continue ❤️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4" style="overflow-y:auto; min-height:100vh;">
+    <h1>📸 Our 6 Month Journey 📸</h1>
+
+    <div class="gallery">
+
+        <div class="memory">
+            <img src="photo1.jpeg">
+            <h3>Month 1 ❤️ First Memories</h3>
+        </div>
+
+        <div class="memory">
+            <img src="photo2.jpeg">
+            <h3>Month 2 💕 Favorite Moments</h3>
+        </div>
+
+        <div class="memory">
+            <img src="photo3.jpeg" style="object-fit:contain;">
+            <h3>Month 3 💖 Endless Laughs</h3>
+        </div>
+
+        <div class="memory">
+            <img src="photo4.jpeg">
+            <h3>Month 4 💗 Beautiful Memories</h3>
+        </div>
+
+        <div class="memory">
+            <img src="photo5.jpeg">
+            <h3>Month 5 💘 Growing Together</h3>
+        </div>
+
+        <div class="memory">
+            <img src="photo6.jpeg">
+            <h3>Month 6 💞 Us Forever</h3>
+        </div>
+
+    </div>
+
+    <button onclick="nextPage(5)">Next ❤️</button>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+
+    <h1>💌 A Letter For You 💌</h1>
+
+    <p>
+        Thank you for being part of my life.
+        Thank you for every smile, every laugh,
+        every conversation and every memory.
+
+        These six months have been truly special,
+        and I can't wait to make many more memories
+        with you in the future.
+        Always remember i'm always with you!
+        No matter what ab its only-
+            🫂🥹 US TOGETHER🥹🫂
+
+        ❤️ I Love You Mine ❤️
+    </p>
+
+    <button onclick="nextPage(6)">One Last Thing ❤️</button>
+
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+
+    <div class="big-heart">❤️</div>
+
+    <h1>I Love You So Much, Angry Bird! 😭❤️💋</h1>
+
+    <h2>Happy 6 Months To Us!! 💕</h2>
+
+    <br>
+
+    <p>Together for:</p>
+
+    <p style="margin-top:20px;font-size:22px;font-weight:bold;">
+Forever isn't long enough with you ❤️
+</p>
+
+</div>
+
+<script>
+
+function startMusic(){
+    document.getElementById("bgMusic").play();
+}
+
+function nextPage(page){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById("page"+page).classList.add("active");
+
+    if(page >= 3){
+        startHearts();
+    }
+}
+
+let heartsStarted = false;
+
+function startHearts(){
+
+    if(heartsStarted) return;
+
+    heartsStarted = true;
+
+    setInterval(()=>{
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+
+        const hearts = ["❤️","💕","💖","💗","💘","💞"];
+
+        heart.innerHTML =
+        hearts[Math.floor(Math.random()*hearts.length)];
+
+        heart.style.left =
+        Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+        (20 + Math.random()*30) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },7000);
+
+    },250);
+}
+
+/* CHANGE THIS DATE */
+const startDate = new Date("2025-12-16");
+
+function updateTimer(){
+
+    const now = new Date();
+
+    const diff = now - startDate;
+
+    const days =
+    Math.floor(diff/(1000*60*60*24));
+
+    document.getElementById("timer").innerHTML =
+    days + " Days ❤️";
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+</script>
+
+</body>
+</html>
